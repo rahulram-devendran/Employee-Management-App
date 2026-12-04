@@ -1,13 +1,15 @@
 package com.springBoot.employeemanagement.Service;
 
+import com.springBoot.employeemanagement.DTO.EmployeeRequest;
+import com.springBoot.employeemanagement.DTO.EmployeeResponse;
 import com.springBoot.employeemanagement.Entity.Employee;
 
 import java.util.List;
 
 public interface EmployeeService {
-    Employee createEmployee(Employee employee);
-    List<Employee> getAllEmployees();
-    Employee getEmployeeById(Long id);
+    EmployeeResponse createEmployee(EmployeeRequest employeeRequest);
+    List<EmployeeResponse> getAllEmployees();
+    EmployeeResponse getEmployeeById(Long id);
     String deleteEmployee(Long id);
     Employee updateEmployee(Long id, Employee employee);
 }

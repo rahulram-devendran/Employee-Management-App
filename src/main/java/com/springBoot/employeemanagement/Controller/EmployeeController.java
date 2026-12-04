@@ -1,5 +1,7 @@
 package com.springBoot.employeemanagement.Controller;
 
+import com.springBoot.employeemanagement.DTO.EmployeeRequest;
+import com.springBoot.employeemanagement.DTO.EmployeeResponse;
 import com.springBoot.employeemanagement.Entity.Employee;
 import com.springBoot.employeemanagement.Service.EmployeeService;
 import org.springframework.http.HttpStatus;
@@ -18,17 +20,17 @@ public class EmployeeController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Employee createEmployee(@RequestBody Employee employee){
-        return employeeService.createEmployee(employee);
+    public EmployeeResponse createEmployee(@RequestBody EmployeeRequest employeeRequest){
+        return employeeService.createEmployee(employeeRequest);
     }
 
     @GetMapping
-    public List<Employee> getAllEmployees(){
+    public List<EmployeeResponse> getAllEmployees(){
         return employeeService.getAllEmployees();
     }
 
     @GetMapping("/{id}")
-    public Employee getEmployeeById(@PathVariable("id") Long id){
+    public EmployeeResponse getEmployeeById(@PathVariable("id") Long id){
         return employeeService.getEmployeeById(id);
     }
 

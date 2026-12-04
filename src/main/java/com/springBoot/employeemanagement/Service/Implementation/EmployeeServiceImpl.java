@@ -1,6 +1,9 @@
 package com.springBoot.employeemanagement.Service.Implementation;
 
+import com.springBoot.employeemanagement.DTO.EmployeeRequest;
+import com.springBoot.employeemanagement.DTO.EmployeeResponse;
 import com.springBoot.employeemanagement.Entity.Employee;
+import com.springBoot.employeemanagement.Mapper.EmployeeMapper;
 import com.springBoot.employeemanagement.Repository.EmployeeRepository;
 import com.springBoot.employeemanagement.Service.EmployeeService;
 import io.swagger.v3.oas.annotations.servers.Server;
@@ -12,25 +15,33 @@ import java.util.List;
 public class EmployeeServiceImpl implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
-
-    public EmployeeServiceImpl(EmployeeRepository employeeRepository) {
+    private final EmployeeMapper employeeMapper;
+    public EmployeeServiceImpl(EmployeeRepository employeeRepository, EmployeeMapper employeeMapper) {
         this.employeeRepository = employeeRepository;
+        this.employeeMapper = employeeMapper;
     }
 
     @Override
-    public Employee createEmployee(Employee employee) {
-        return employeeRepository.save(employee);
+    public EmployeeResponse createEmployee(EmployeeRequest employeeRequest) {
+        Employee employee = employeeMapper.toEmployee(employeeRequest);
+        return employeeMapper.toEmployeeResponse(employee);
     }
 
     @Override
-    public List<Employee> getAllEmployees() {
-        return employeeRepository.findAll();
+    public List<EmployeeResponse> getAllEmployees() {
+        List<Employee> employeeList =
+                employeeRepository.findAll();
+        return employeeList
+                .stream()
+                .map(employeeMapper::toEmployeeResponse)
+                .toList();
     }
 
     @Override
-    public Employee getEmployeeById(Long id) {
-        return employeeRepository.findById(id)
+    public EmployeeResponse getEmployeeById(Long id) {
+        Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("This " + id + " is not available"));
+        return employeeMapper.toEmployeeResponse(employee);
     }
 
     @Override
