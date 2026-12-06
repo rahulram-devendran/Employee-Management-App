@@ -11,6 +11,6 @@ public interface EmployeeService {
     List<EmployeeResponse> getAllEmployees();
     EmployeeResponse getEmployeeById(Long id);
     String deleteEmployee(Long id);
-    Employee updateEmployee(Long id, Employee employee);
+    EmployeeResponse updateEmployee(Long id, EmployeeRequest employeeRequest);
 }
 

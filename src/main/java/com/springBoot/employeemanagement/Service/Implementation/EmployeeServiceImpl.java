@@ -6,7 +6,6 @@ import com.springBoot.employeemanagement.Entity.Employee;
 import com.springBoot.employeemanagement.Mapper.EmployeeMapper;
 import com.springBoot.employeemanagement.Repository.EmployeeRepository;
 import com.springBoot.employeemanagement.Service.EmployeeService;
-import io.swagger.v3.oas.annotations.servers.Server;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -24,7 +23,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public EmployeeResponse createEmployee(EmployeeRequest employeeRequest) {
         Employee employee = employeeMapper.toEmployee(employeeRequest);
-        return employeeMapper.toEmployeeResponse(employee);
+        return employeeMapper.toEmployeeResponse(employeeRepository.save(employee));
     }
 
     @Override
@@ -45,38 +44,41 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Employee updateEmployee(Long id, Employee employee) {
+    public EmployeeResponse updateEmployee(Long id, EmployeeRequest employeeRequest) {
         Employee ee = employeeRepository.findById(id)
                 .orElseThrow(() ->
                         new RuntimeException("Employee with " + id + " is not available"));
 
-        if(employee.getFirstName()!=null) {
-            ee.setFirstName(employee.getFirstName());
+        if(employeeRequest.firstName()!=null) {
+            ee.setFirstName(employeeRequest.firstName());
         }
-        if(employee.getLastName()!=null){
-            ee.setLastName(employee.getLastName());
+        if(employeeRequest.lastName()!=null){
+            ee.setLastName(employeeRequest.lastName());
         }
-        if(employee.getEmail()!=null){
-            ee.setEmail(employee.getEmail());
+        if(employeeRequest.email()!=null){
+            ee.setEmail(employeeRequest.email());
         }
-        if(employee.getDepartment()!=null){
-            ee.setDepartment(employee.getDepartment());
+        if(employeeRequest.department()!=null){
+            ee.setDepartment(employeeRequest.department());
         }
-        if(employee.getDesignation()!=null){
-            ee.setDesignation(employee.getDesignation());
+        if(employeeRequest.designation()!=null){
+            ee.setDesignation(employeeRequest.designation());
         }
-        if(employee.getSalary()!=null && !employee.getSalary().equals(ee.getSalary())){
-            ee.setSalary(employee.getSalary());
+        if(employeeRequest.salary()!=null
+                && (ee.getSalary()!=null ||
+                employeeRequest.salary().compareTo(ee.getSalary())!=0)){
+            ee.setSalary(employeeRequest.salary());
         }
-        if(employee.getJoiningDate()!=null &&
-        !employee.getJoiningDate().equals(ee.getJoiningDate())){
-            ee.setJoiningDate(employee.getJoiningDate());
+        if(employeeRequest.joiningDate()!=null &&
+        !employeeRequest.joiningDate().equals(ee.getJoiningDate())){
+            ee.setJoiningDate(employeeRequest.joiningDate());
         }
-        if(employee.getActive()!=null){
-            ee.setActive(employee.getActive());
+        if(employeeRequest.active()!=null &&
+                !employeeRequest.active().equals(ee.getActive())){
+            ee.setActive(employeeRequest.active());
         }
 
-        return employeeRepository.save(ee);
+        return employeeMapper.toEmployeeResponse(employeeRepository.save(ee));
     }
 
     @Override

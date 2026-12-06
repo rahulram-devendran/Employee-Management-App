@@ -50,5 +50,17 @@ public class Employee {
     @Column(nullable = false,updatable = true)
     private LocalDateTime updatedAt;
 
+    @PrePersist
+    protected void onCreate(){
+        LocalDateTime now = LocalDateTime.now();
+        createdAt = now;
+        updatedAt = now;
+    }
+
+    @PreUpdate
+    protected void onUpdate(){
+        LocalDateTime now = LocalDateTime.now();
+        updatedAt = now;
+    }
 
 }
