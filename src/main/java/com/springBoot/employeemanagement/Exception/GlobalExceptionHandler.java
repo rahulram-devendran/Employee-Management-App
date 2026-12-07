@@ -29,4 +29,13 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.badRequest().body(response);
     }
+
+    @ExceptionHandler(EmployeeNotFoundException.class)
+    public ResponseEntity<Map<String,Object>> employeeNotFoundException(
+            EmployeeNotFoundException ex){
+        Map<String,Object> error = new LinkedHashMap<>();
+        error.put("Status",HttpStatus.NOT_FOUND.value());
+        error.put("Message",ex.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
 }

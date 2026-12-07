@@ -3,6 +3,7 @@ package com.springBoot.employeemanagement.Service.Implementation;
 import com.springBoot.employeemanagement.DTO.EmployeeRequest;
 import com.springBoot.employeemanagement.DTO.EmployeeResponse;
 import com.springBoot.employeemanagement.Entity.Employee;
+import com.springBoot.employeemanagement.Exception.EmployeeNotFoundException;
 import com.springBoot.employeemanagement.Mapper.EmployeeMapper;
 import com.springBoot.employeemanagement.Repository.EmployeeRepository;
 import com.springBoot.employeemanagement.Service.EmployeeService;
@@ -39,7 +40,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public EmployeeResponse getEmployeeById(Long id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("This " + id + " is not available"));
+                .orElseThrow(() ->
+                        new EmployeeNotFoundException(
+                                "Employee with ID " + id + " not found"
+                        )
+                );
         return employeeMapper.toEmployeeResponse(employee);
     }
 
@@ -47,7 +52,10 @@ public class EmployeeServiceImpl implements EmployeeService {
     public EmployeeResponse updateEmployee(Long id, EmployeeRequest employeeRequest) {
         Employee ee = employeeRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Employee with " + id + " is not available"));
+                        new EmployeeNotFoundException(
+                                "Employee with ID " + id + " not found"
+                        )
+                );
 
         if(employeeRequest.firstName()!=null) {
             ee.setFirstName(employeeRequest.firstName());
@@ -65,7 +73,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             ee.setDesignation(employeeRequest.designation());
         }
         if(employeeRequest.salary()!=null
-                && (ee.getSalary()!=null ||
+                && (ee.getSalary()==null ||
                 employeeRequest.salary().compareTo(ee.getSalary())!=0)){
             ee.setSalary(employeeRequest.salary());
         }
@@ -84,8 +92,11 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public String deleteEmployee(Long id) {
         Employee e1 = employeeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException(
-                        "This " + id + " is not available"));
+                .orElseThrow(() ->
+                        new EmployeeNotFoundException(
+                                "Employee with ID " + id + " not found"
+                        )
+                );
         String name = e1.getFirstName()+" "+e1.getLastName();
         employeeRepository.delete(e1);
         return "Employee "+name+" [id:"+id+"] deleted";
