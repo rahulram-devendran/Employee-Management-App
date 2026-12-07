@@ -8,6 +8,8 @@ import com.springBoot.employeemanagement.Mapper.EmployeeMapper;
 import com.springBoot.employeemanagement.Repository.EmployeeRepository;
 import com.springBoot.employeemanagement.Service.EmployeeService;
 import org.springframework.context.annotation.Scope;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -28,13 +30,9 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<EmployeeResponse> getAllEmployees() {
-        List<Employee> employeeList =
-                employeeRepository.findAll();
-        return employeeList
-                .stream()
-                .map(employeeMapper::toEmployeeResponse)
-                .toList();
+    public Page<EmployeeResponse> getAllEmployees(Pageable pageable) {
+       Page<Employee> employeePage = employeeRepository.findAll(pageable);
+       return employeePage.map(employeeMapper::toEmployeeResponse);
     }
 
     @Override
