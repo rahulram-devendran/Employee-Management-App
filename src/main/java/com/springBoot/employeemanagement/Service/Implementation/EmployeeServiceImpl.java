@@ -11,6 +11,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -107,5 +109,11 @@ public class EmployeeServiceImpl implements EmployeeService {
                 employeeRepository.findByDepartmentIgnoreCase(department,pageable);
 
         return employeesPage.map(employeeMapper::toEmployeeResponse);
+    }
+
+    public Page<EmployeeResponse> searchBySalary(BigDecimal salary, Pageable pageable){
+        Page<Employee> employeePage =
+                employeeRepository.findBySalaryGreaterThanEqual(salary,pageable);
+        return employeePage.map(employeeMapper::toEmployeeResponse);
     }
 }

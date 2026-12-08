@@ -12,6 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -55,6 +56,21 @@ public class EmployeeController {
                 Sort.by(sortBy).descending():Sort.by(sortBy).ascending();
         Pageable pageable = PageRequest.of(page,size,sort);
         return employeeService.searchByDepartment(department,pageable);
+    }
+
+    @GetMapping("/search/salary")
+    public Page<EmployeeResponse> searchBySalary(
+            @RequestParam BigDecimal minsalary,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String order
+    ){
+        Sort sort = "asc".equalsIgnoreCase(order)? Sort.by(sortBy).ascending() :
+                Sort.by(sortBy).descending();
+
+        Pageable pageable = PageRequest.of(page,size,sort);
+        return employeeService.searchBySalary(minsalary,pageable);
     }
 
     @GetMapping("/{id}")
