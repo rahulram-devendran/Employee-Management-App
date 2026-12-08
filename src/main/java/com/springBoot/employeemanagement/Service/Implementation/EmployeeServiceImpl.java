@@ -99,4 +99,13 @@ public class EmployeeServiceImpl implements EmployeeService {
         employeeRepository.delete(e1);
         return "Employee "+name+" [id:"+id+"] deleted";
     }
+
+    @Override
+    public Page<EmployeeResponse> searchByDepartment(String department,
+                                              Pageable pageable){
+        Page<Employee> employeesPage =
+                employeeRepository.findByDepartmentIgnoreCase(department,pageable);
+
+        return employeesPage.map(employeeMapper::toEmployeeResponse);
+    }
 }

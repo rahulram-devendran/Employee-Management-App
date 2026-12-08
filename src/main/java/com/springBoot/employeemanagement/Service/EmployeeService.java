@@ -13,5 +13,7 @@ public interface EmployeeService {
     EmployeeResponse getEmployeeById(Long id);
     String deleteEmployee(Long id);
     EmployeeResponse updateEmployee(Long id, EmployeeRequest employeeRequest);
+    Page<EmployeeResponse> searchByDepartment(String department,
+                                              Pageable pageable);
 }
 
