@@ -19,5 +19,10 @@ public interface EmployeeService {
                                               Pageable pageable);
 
     Page<EmployeeResponse> searchBySalary(BigDecimal salary,Pageable pageable);
+    Page<EmployeeResponse> searchBySalaryAndDepartment(
+            String department,
+            BigDecimal salary,
+            Pageable pageable
+    );
 }
 

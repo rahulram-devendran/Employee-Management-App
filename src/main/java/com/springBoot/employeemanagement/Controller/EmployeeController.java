@@ -73,6 +73,27 @@ public class EmployeeController {
         return employeeService.searchBySalary(minsalary,pageable);
     }
 
+    @GetMapping("/search/salaryAndDept")
+    public Page<EmployeeResponse> searchBySalaryAndDepartment(
+            @RequestParam BigDecimal minsalary,
+            @RequestParam String department,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "asc") String order,
+            @RequestParam(defaultValue = "id") String sortBy
+    ){
+        Sort sort = "asc".equalsIgnoreCase(order)? Sort.by(sortBy).ascending() :
+                Sort.by(sortBy).descending();
+
+        Pageable pageable = PageRequest.of(page,size,sort);
+
+        return employeeService.searchBySalaryAndDepartment(
+                department,
+                minsalary   ,
+                pageable
+        );
+    }
+
     @GetMapping("/{id}")
     public EmployeeResponse getEmployeeById(@PathVariable("id") Long id){
         return employeeService.getEmployeeById(id);
